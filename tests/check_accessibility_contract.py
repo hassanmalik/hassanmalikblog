@@ -14,7 +14,7 @@ for path in sorted(ROOT.rglob("*.html")):
     if not skip or skip.get("href")!="#main-content": errors.append(f"{path.relative_to(ROOT)}: skip link")
     if not soup.select_one("nav[aria-label] details.mobile-menu > summary"):
         errors.append(f"{path.relative_to(ROOT)}: accessible mobile menu")
-    expected=["Experience","Lab","Writing","About","Contact"]
+    expected=["Lab","Writing","About","Contact"]
     desktop=[a.get_text(" ",strip=True) for a in soup.select(".desktop-links a, .nav-contact")]
     mobile=[a.get_text(" ",strip=True) for a in soup.select(".mobile-menu a")]
     if desktop!=expected: errors.append(f"{path.relative_to(ROOT)}: desktop menu {desktop}")

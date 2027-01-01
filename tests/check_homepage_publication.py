@@ -13,7 +13,7 @@ for section_id in ["intro-title", "results-title", "writing-title"]:
 for phrase in ["production AI", "data platforms", "distributed systems", "forward-deployed engineering"]:
     if phrase.lower() not in visible.lower():
         errors.append(f"missing visible phrase: {phrase}")
-for target in ["experience.html", "lab.html", "blog.html", "contact.html"]:
+for target in ["lab.html", "blog.html", "contact.html"]:
     if f'href="{target}"' not in text:
         errors.append(f"missing link to {target}")
 for url in ["https://github.com/hassanmalik", "https://www.linkedin.com/in/malik-msee/"]:

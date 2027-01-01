@@ -28,7 +28,6 @@ When you change `assets/styles.css`, `assets/main.js` or `assets/visitor-counter
 - `index.html` — homepage
 - `blog.html` — publication index and taxonomy
 - `lab.html` — architecture experiments
-- `experience.html` — career and selected impact
 - `about.html` — biography
 - `contact.html` — contact routes
 - `posts/` — long-form technical essays
