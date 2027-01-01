@@ -7,17 +7,15 @@ text = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="
 visible = BeautifulSoup(text, "html.parser").get_text(" ", strip=True)
 errors = []
 
-for section_id in ["featured-writing", "engineering-pillars", "deep-dives", "positioning"]:
+for section_id in ["intro-title", "results-title", "writing-title"]:
     if f'id="{section_id}"' not in text:
         errors.append(f"missing section #{section_id}")
-for phrase in [
-    "Architecture", "AI & Data", "Platform & Infrastructure",
-    "Reliability & Scale", "Technical Leadership", "Forward-Deployed Engineering",
-    "production AI", "distributed systems", "cloud and platform architecture",
-    "technical leadership", "forward-deployed engineering",
-]:
+for phrase in ["production AI", "data platforms", "distributed systems", "forward-deployed engineering"]:
     if phrase.lower() not in visible.lower():
         errors.append(f"missing visible phrase: {phrase}")
+for target in ["experience.html", "lab.html", "blog.html", "contact.html"]:
+    if f'href="{target}"' not in text:
+        errors.append(f"missing link to {target}")
 for url in ["https://github.com/hassanmalik", "https://www.linkedin.com/in/malik-msee/"]:
     if url not in text:
         errors.append(f"missing profile link: {url}")
