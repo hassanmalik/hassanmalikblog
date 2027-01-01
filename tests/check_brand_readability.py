@@ -37,7 +37,7 @@ css = (ROOT / 'assets' / 'styles.css').read_text(encoding='utf-8')
 required_css = [
     '.article-shell{width:min(calc(100% - 40px),800px)',
     '.prose{max-width:720px',
-    'font-size:1.2rem',
+    'font-size:1.125rem',
     'line-height:1.76',
 ]
 for snippet in required_css:
@@ -45,7 +45,7 @@ for snippet in required_css:
         errors.append(f'missing readable article CSS: {snippet}')
 
 # Mobile display titles should not consume nearly the entire viewport.
-if '.page-hero h1{font-size:clamp(3.25rem,14vw,5rem)}' not in css:
+if '.page-hero h1{font-size:clamp(38px,5vw,64px)' not in css:
     errors.append('mobile page hero typography is still too large')
 
 if errors:
