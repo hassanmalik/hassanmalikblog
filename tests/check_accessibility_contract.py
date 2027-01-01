@@ -12,12 +12,13 @@ for path in sorted(ROOT.rglob("*.html")):
     skip=soup.find("a",string=lambda value:value and value.strip()=="Skip to content")
     if not main: errors.append(f"{path.relative_to(ROOT)}: main-content")
     if not skip or skip.get("href")!="#main-content": errors.append(f"{path.relative_to(ROOT)}: skip link")
-    if path.name != "404.html":
-        toggle=soup.select_one("button.mobile-toggle[aria-label][aria-expanded]")
-        if not toggle: errors.append(f"{path.relative_to(ROOT)}: accessible mobile toggle")
-        nav_text=" ".join(a.get_text(" ",strip=True) for a in soup.select(".nav-links a"))
-        for label in ["Home","Writing","Lab","About","Contact"]:
-            if label not in nav_text: errors.append(f"{path.relative_to(ROOT)}: nav {label}")
+    if not soup.select_one("nav[aria-label] details.mobile-menu > summary"):
+        errors.append(f"{path.relative_to(ROOT)}: accessible mobile menu")
+    expected=["Lab","Writing","About","Contact"]
+    desktop=[a.get_text(" ",strip=True) for a in soup.select(".desktop-links a, .nav-contact")]
+    mobile=[a.get_text(" ",strip=True) for a in soup.select(".mobile-menu a")]
+    if desktop!=expected: errors.append(f"{path.relative_to(ROOT)}: desktop menu {desktop}")
+    if mobile!=expected: errors.append(f"{path.relative_to(ROOT)}: mobile menu {mobile}")
     if path.parent.name=="posts" and not soup.select_one(".article-next a[href]"):
         errors.append(f"{path.relative_to(ROOT)}: related reading")
 if errors:

@@ -25,10 +25,10 @@ for phrase in ['Applied AI · Principal Software Engineering · Biotech',
     if phrase in body:
         errors.append(f'homepage still uses title-like Principal positioning: {phrase}')
 
-# About page should identify the target role without presenting it as a current title.
+# About page should describe current work in plain terms.
 about = (ROOT / 'about.html').read_text(encoding='utf-8')
-if 'developing toward Solutions Architect roles' not in about:
-    errors.append('about page does not distinguish target Solutions Architect roles from the current title')
+if 'I am a hands-on software and data engineer.' not in about:
+    errors.append('about page does not open with a plain description of current work')
 if 'problems Staff and Principal engineers are expected to own' in about:
     errors.append('about page retains obsolete Staff/Principal positioning')
 
@@ -37,7 +37,7 @@ css = (ROOT / 'assets' / 'styles.css').read_text(encoding='utf-8')
 required_css = [
     '.article-shell{width:min(calc(100% - 40px),800px)',
     '.prose{max-width:720px',
-    'font-size:1.2rem',
+    'font-size:1.125rem',
     'line-height:1.76',
 ]
 for snippet in required_css:
@@ -45,7 +45,7 @@ for snippet in required_css:
         errors.append(f'missing readable article CSS: {snippet}')
 
 # Mobile display titles should not consume nearly the entire viewport.
-if '.page-hero h1{font-size:clamp(3.25rem,14vw,5rem)}' not in css:
+if '.page-hero h1{font-size:clamp(38px,5vw,64px)' not in css:
     errors.append('mobile page hero typography is still too large')
 
 if errors:
