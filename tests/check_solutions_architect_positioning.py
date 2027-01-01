@@ -84,10 +84,10 @@ experience_roles = [
 ]
 expected_roles = [
     "Senior Software Engineer, Enterprise AI Enablement",
-    "Technical Program Manager",
-    "Technical Program Manager",
+    "Technical Program Manager (Contract)",
+    "Technical Program Manager (Contract)",
     "Software Engineer (Contract)",
-    "Analytics Team Lead",
+    "Analytics Team Lead (Contract)",
 ]
 if experience_roles != expected_roles:
     errors.append(f"Experience page role titles changed: {experience_roles}")
