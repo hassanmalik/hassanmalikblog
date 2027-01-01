@@ -6,7 +6,7 @@ Personal technical publication for **Hassan Malik** focused on AI architecture, 
 
 **https://demoisnotdone.com/**
 
-The `/LOL` search tool on the same domain is a separate app and is not in this repository.
+The `/LOL` search tool on the same domain is a separate app and is not in this repository. The menu links to it, and its link preview uses `assets/lol-card.png`.
 
 ## Local preview
 
