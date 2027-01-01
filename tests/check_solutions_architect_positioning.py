@@ -86,7 +86,7 @@ expected_roles = [
     "Senior Software Engineer, Enterprise AI Enablement",
     "Technical Program Manager",
     "Technical Program Manager",
-    "Release & Testing Manager",
+    "Software Engineer (Contract)",
     "Analytics Team Lead",
 ]
 if experience_roles != expected_roles:
